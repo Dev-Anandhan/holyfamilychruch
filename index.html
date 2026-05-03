@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holy Family Church | புனித குடும்ப ஆலயம்</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="antialiased">
+    <div class="grain-overlay"></div>
+
+    <nav class="fixed-nav">
+        <div class="max-w-[1400px] mx-auto px-4 md:px-8 py-4 flex flex-col lg:flex-row gap-4 lg:gap-0 items-center justify-between">
+            <button class="brand-mark" onclick="navigate('home')">
+                <i class="fa-solid fa-church"></i>
+                <span>Holy Family Church | புனித குடும்ப ஆலயம்</span>
+            </button>
+            <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3">
+                <button class="nav-link active" data-view="home" onclick="navigate('home')">Home | முகப்பு</button>
+                <button class="nav-link" data-view="sacraments" onclick="navigate('sacraments')">Sacraments | திருச்சடங்குகள்</button>
+                <button class="nav-link" data-view="archive" onclick="navigate('archive')">Gallery | காட்சியகம்</button>
+                <button class="nav-link" data-view="donate" onclick="navigate('donate')">Donate | காணிக்கை</button>
+                <button class="directory-btn" id="open-directory"><i class="fa-solid fa-bars-staggered"></i> Directory | அடைவுப்பட்டி</button>
+                <div class="lang-toggle" aria-label="Language Toggle">
+                    <button class="lang-btn active" type="button" data-lang="en">EN</button>
+                    <button class="lang-btn" type="button" data-lang="ta">தமிழ்</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside id="directory-overlay" class="directory-overlay" aria-hidden="true">
+        <div class="directory-panel">
+            <div class="directory-head">
+                <p class="kicker">Vadakangulam • Diocese of Tuticorin | வடக்காங்குளம் • தூத்துக்குடி மறைமாவட்டம்</p>
+                <button id="close-directory" class="close-directory"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="directory-grid">
+                <div>
+                    <h4>Worship | ஆராதனை</h4>
+                    <a href="#" class="dir-item">Mass Calendar | திருப்பலி அட்டவணை</a>
+                    <a href="#" class="dir-item">Daily Readings | தின வாசகங்கள்</a>
+                    <a href="#" class="dir-item">Confession Hours | பாவமன்னிப்பு நேரம்</a>
+                    <a href="#" class="dir-item">Liturgical Seasons | திருச்சபை பருவங்கள்</a>
+                    <a href="#" class="dir-item">Eucharistic Adoration | அருள்ப்பலி ஆராதனை</a>
+                </div>
+                <div>
+                    <h4>Sacraments | திருச்சடங்குகள்</h4>
+                    <a href="#" class="dir-item">Baptism Registration | நீராட்டு பதிவு</a>
+                    <a href="#" class="dir-item">First Communion | முதல் திருப்பலி</a>
+                    <a href="#" class="dir-item">Confirmation Program | உறுதிப்படுத்தல் பயிற்சி</a>
+                    <a href="#" class="dir-item">Marriage Preparation | திருமணத் தயாரிப்பு</a>
+                    <a href="#" class="dir-item">Anointing Requests | அபிஷேக விண்ணப்பம்</a>
+                </div>
+                <div>
+                    <h4>Parish Life | பங்கு வாழ்வு</h4>
+                    <a href="#" class="dir-item">Choir Ministry | திருப்பலி குரல் குழு</a>
+                    <a href="#" class="dir-item">Youth Apostolate | இளைஞர் இயக்கம்</a>
+                    <a href="#" class="dir-item">Catechism | கற்பித்தல்</a>
+                    <a href="#" class="dir-item">Parish Office | பங்கு அலுவலகம்</a>
+                    <a href="#" class="dir-item">Bulletins Archive | அறிவிப்பு காப்பகம்</a>
+                </div>
+                <div>
+                    <h4 class="tamil">Social Services | சமூக சேவைகள்</h4>
+                    <a href="#" class="dir-item tamil">Charity Fund | கருணை நிதி</a>
+                    <a href="#" class="dir-item tamil">School Support | பள்ளி உதவி</a>
+                    <a href="#" class="dir-item">Volunteer Programs | தன்னார்வ திட்டங்கள்</a>
+                    <a href="#" class="dir-item">Pilgrimage Desk | தீர்த்தயாத்திரை மையம்</a>
+                    <a href="#" class="dir-item">Contact Directory | தொடர்பு பட்டியல்</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <section id="view-home" class="spa-view active-view">
+            <header id="hero">
+                <canvas id="dust-canvas"></canvas>
+                <div class="hero-content">
+                    <p class="kicker reveal">Holy Family Church • Roman Catholic | புனித குடும்ப ஆலயம் • ரோமன் கத்தோலிக்க</p>
+                    <h1 class="hero-title reveal">A Cathedral of Eternal Light | நித்திய ஒளியின் பேராலயம்</h1>
+                    <p class="hero-subtitle reveal">Introibo ad altare Dei</p>
+                    <p class="hero-copy reveal">Where sacred architecture, liturgy, and living faith meet in breathtaking silence. | புனிதக் கட்டிடக்கலை, திருவழிபாடு, உயிருள்ள நம்பிக்கை ஒன்றாகும் அமைதியின் தலம்.</p>
+                </div>
+            </header>
+
+            <section class="section-shell reveal">
+                <div class="editorial-box">
+                    <p class="kicker">Sacred History | புனித வரலாறு</p>
+                    <h2 class="section-title">An Enduring House of Prayer | நிலைத்திருக்கும் ஜெப இல்லம்</h2>
+                    <p class="dropcap">
+                        Founded in the heritage-rich lands of Vadakangulam, Holy Family Church stands as both sanctuary and witness. Its vaults, altars, and frescoes hold centuries of devotion. Here, architecture is not decoration, but theology in stone: every arch ascends, every icon teaches, every candle confesses hope.
+                    </p>
+                    <p class="lead">Pilgrims enter carrying burdens and leave carrying peace. Through liturgy, scripture, and silence, this basilica remains a luminous home for generations. | பாரமுடன் வரும் யாத்திரிகர்கள் சமாதானத்துடன் திரும்புகின்றனர்; திருவழிபாடு, வேதாகமம், அமைதியால் இவ்வாலயம் தலைமுறைகளுக்கு ஒளியாய் நிற்கிறது.</p>
+                    <p class="script-accent">Pax vobiscum</p>
+                </div>
+            </section>
+
+            <section class="intermission reveal">
+                <i class="fa-solid fa-quote-left"></i>
+                <p>"How lovely is your dwelling place, O Lord Almighty." | "கர்த்தரே, உமது வாசஸ்தலம் எவ்வளவு இனிமை!"</p>
+                <span>Psalm 84:1 | சங்கீதம் 84:1</span>
+            </section>
+
+            <section class="section-shell reveal">
+                <p class="kicker">Offerings | காணிக்கைகள்</p>
+                <h2 class="section-title">Altar of Devotion | பக்தியின் பலிபீடம்</h2>
+                <div class="offerings-grid">
+                    <article class="lux-card">
+                        <i class="fa-solid fa-coins"></i>
+                        <h3>Tithes & Offerings | தசவீதமும் காணிக்கையும்</h3>
+                        <p>Preserve sacred art, support charity, and sustain liturgical ministries. | புனிதக் கலை பாதுகாப்பு, தர்ம சேவை, திருச்சபை பணிகளைத் தொடர உதவி செய்யுங்கள்.</p>
+                        <button class="fill-btn">Give Offering | காணிக்கை செலுத்து</button>
+                    </article>
+                    <article class="lux-card">
+                        <div class="candle-wrap">
+                            <div class="candle-flame"></div>
+                            <div class="candle-body"></div>
+                        </div>
+                        <h3>Light a Votive | மெழுகுவர்த்தி ஏற்று</h3>
+                        <p>Offer a visible sign of prayer before the altar and the communion of saints. | பலிபீட முன் ஜெபத்தின் அடையாளமாக ஒளியை சமர்ப்பிக்கவும்.</p>
+                        <button class="fill-btn" onclick="navigate('donate')">Light Candle | விளக்கு ஏற்று</button>
+                    </article>
+                    <article class="lux-card">
+                        <i class="fa-solid fa-scroll"></i>
+                        <h3>Request Holy Mass | திருப்பலி வேண்டுகோள்</h3>
+                        <p>Submit intentions for thanksgiving, healing, and remembrance. | நன்றி, சுகம், நினைவு நோக்கங்களுக்கான வேண்டுதலைச் சமர்ப்பிக்கவும்.</p>
+                        <button class="fill-btn">Submit Intent | வேண்டுதல் அனுப்பு</button>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell alt-bg reveal">
+                <p class="kicker">Living Heritage | வாழும் மரபு</p>
+                <h2 class="section-title">A Legacy of Worship and Care | ஆராதனையும் அக்கறையும் நிறைந்த மரபு</h2>
+                <div class="prestige-metrics">
+                    <article class="metric-card">
+                        <span>425+</span>
+                        <p>Years of uninterrupted liturgical life | இடையறாத திருவழிபாட்டு ஆண்டுகள்</p>
+                    </article>
+                    <article class="metric-card">
+                        <span>18</span>
+                        <p>Active ministries serving parish and poor | பங்கு மற்றும் ஏழைகளுக்கு சேவை செயும் இயக்கங்கள்</p>
+                    </article>
+                    <article class="metric-card">
+                        <span>1200+</span>
+                        <p>Families guided through sacraments annually | ஆண்டுதோறும் திருச்சடங்கில் வழிநடத்தப்படும் குடும்பங்கள்</p>
+                    </article>
+                    <article class="metric-card">
+                        <span>52</span>
+                        <p>Weeks of pastoral outreach and charitable works | மேய்ப்புப் பணி மற்றும் தர்மச் சேவை வாரங்கள்</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell reveal">
+                <p class="kicker">Sacred Panorama | புனித காட்சி</p>
+                <h2 class="section-title">Cathedral Spaces, Curated Like Fine Art | கலைநயத்துடன் வடிவமைக்கப்பட்ட பேராலய இடங்கள்</h2>
+                <div class="panorama-grid">
+                    <figure class="museum-frame panorama-item"><img src="./assets/image_098b8a.jpg" alt="Sanctuary vault and altar panorama" /><figcaption>Sanctuary Panorama | திருத்தலம் முழுக் காட்சி</figcaption></figure>
+                    <figure class="museum-frame panorama-item"><img src="./assets/image_097fc9.png" alt="Long nave perspective" /><figcaption>Nave Perspective | நாவ் காட்சி</figcaption></figure>
+                    <figure class="museum-frame panorama-item"><img src="./assets/image_0983c9.png" alt="Baroque dome ornamentation" /><figcaption>Dome Ornamentation | குவியல் அலங்காரம்</figcaption></figure>
+                </div>
+            </section>
+
+            <section class="section-shell reveal">
+                <p class="kicker">Liturgical Season | திருச்சபை காலம்</p>
+                <h2 class="section-title">Upcoming Highlights at Holy Family | வரவிருக்கும் முக்கிய நிகழ்வுகள்</h2>
+                <div class="season-line">
+                    <article class="season-item">
+                        <h3>Corpus Christi Procession | திருக்கருணை ஊர்வலம்</h3>
+                        <p class="season-date">June 11 • 06:30 PM</p>
+                        <p>Evening procession through the parish streets with candlelight hymns and benediction. | மெழுகுவர்த்தி ஒளியில் துதி பாடல்களுடன் மாலை ஊர்வலம்.</p>
+                    </article>
+                    <article class="season-item">
+                        <h3>Marian Devotion Novena | மரியாள் நோவேனா</h3>
+                        <p class="season-date">July 3 - July 11</p>
+                        <p>Daily novena prayers, rosary meditations, and solemn final feast mass. | தினந்தோறும் நோவேனா ஜெபம், ஜெபமாலை தியானம், இறுதி திருவிழா திருப்பலி.</p>
+                    </article>
+                    <article class="season-item">
+                        <h3>Feast Day High Mass | திருவிழா மாபெரும் திருப்பலி</h3>
+                        <p class="season-date">August 15 • 09:30 AM</p>
+                        <p>Pontifical liturgy with choir, incense, and community thanksgiving service. | குரல் குழு, தூப வழிபாடு, நன்றியர்ப்பண திருப்பலியுடன் பெருவிழா.</p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section id="view-sacraments" class="spa-view">
+            <header class="sub-hero hero-sacraments">
+                <div class="sub-hero-content">
+                    <p class="kicker">Sacraments | திருச்சடங்குகள்</p>
+                    <h1 class="hero-title">Rites of Grace | அருளின் வழிகள்</h1>
+                </div>
+            </header>
+
+            <section class="section-shell reveal">
+                <p class="kicker">Seven Sacraments | ஏழு திருச்சடங்குகள்</p>
+                <h2 class="section-title">Channels of Divine Life | தெய்வீக வாழ்வின் வாயில்கள்</h2>
+                <div class="sacrament-grid">
+                    <article><h3>Initiation | துவக்கம்</h3><ul><li>Baptism | நீராட்டு</li><li>Confirmation | உறுதிப்படுத்தல்</li><li>Holy Eucharist | திருக்கருணை</li></ul></article>
+                    <article><h3>Healing | குணமாக்கல்</h3><ul><li>Penance | பாவமன்னிப்பு</li><li>Anointing of the Sick | நோயாளி அபிஷேகம்</li></ul></article>
+                    <article><h3>Service | சேவை</h3><ul><li>Holy Matrimony | திருமணச் சடங்கு</li><li>Holy Orders | குருத்துவச் சடங்கு</li></ul></article>
+                </div>
+            </section>
+
+            <section class="section-shell alt-bg reveal">
+                <p class="kicker">Liturgy Schedule | திருவழிபாட்டு நேரம்</p>
+                <h2 class="section-title">Sunday and Weekday Worship | ஞாயிறு மற்றும் வாரநாள் வழிபாடு</h2>
+                <div class="schedule-wrap">
+                    <table class="schedule-table">
+                        <thead><tr><th colspan="2">Sunday | ஞாயிறு</th></tr></thead>
+                        <tbody>
+                            <tr><th>07:00 AM</th><td>Low Mass (Latin) | லத்தீன் திருப்பலி</td></tr>
+                            <tr><th>09:30 AM</th><td>Solemn High Mass with Choir | குரல் குழுவுடன் மாபெரும் திருப்பலி</td></tr>
+                            <tr><th>12:00 PM</th><td>Holy Mass (English) | ஆங்கில திருப்பலி</td></tr>
+                            <tr><th>05:00 PM</th><td>Vespers and Benediction | மாலை ஜெபம் மற்றும் ஆசீர்வாதம்</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="schedule-table">
+                        <thead><tr><th colspan="2">Weekdays | வாரநாட்கள்</th></tr></thead>
+                        <tbody>
+                            <tr><th>08:00 AM</th><td>Daily Holy Mass | தினதிருப்பலி</td></tr>
+                            <tr><th>12:00 PM</th><td>Angelus and Rosary | தூதர்மணி ஜெபம் மற்றும் ஜெபமாலை</td></tr>
+                            <tr><th>Saturday</th><td>Confession 03:00 PM - 04:30 PM | பாவமன்னிப்பு</td></tr>
+                            <tr><th>Friday</th><td>Community Novena and Adoration | பொதுநோவேனா மற்றும் ஆராதனை</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="view-archive" class="spa-view">
+            <header class="sub-hero hero-archive">
+                <div class="sub-hero-content">
+                    <p class="kicker">Gallery Archive | புனித காப்பகம்</p>
+                    <h1 class="hero-title">Sacred Archive | புனித காட்சியகம்</h1>
+                </div>
+            </header>
+
+            <section class="section-shell reveal">
+                <p class="kicker">Gallery | காட்சியகம்</p>
+                <h2 class="section-title">Museum Matting Collection | கலைச் சேமிப்பு</h2>
+                <div class="masonry">
+                    <figure class="museum-frame tall"><img src="./assets/image_098407.png" alt="High altar painting" /><figcaption>The High Altar | உயர்பலி மேடை</figcaption></figure>
+                    <figure class="museum-frame"><img src="./assets/image_098085.png" alt="Archangel altar" /><figcaption>Archangel Altar | தூதராலயம்</figcaption></figure>
+                    <figure class="museum-frame wide"><img src="./assets/image_097fc9.png" alt="Grand nave interior" /><figcaption>Grand Nave | முதன்மை மண்டபம்</figcaption></figure>
+                    <figure class="museum-frame"><img src="./assets/image_097960.png" alt="Christ in Majesty" /><figcaption>Christ in Majesty | மகிமையில் கிறிஸ்து</figcaption></figure>
+                    <figure class="museum-frame"><img src="./assets/image_0983c9.png" alt="Dome fresco" /><figcaption>Dome Fresco | குவியல் ஓவியம்</figcaption></figure>
+                    <figure class="museum-frame"><img src="./assets/image_098b8a.jpg" alt="Sanctuary arch" /><figcaption>Sanctuary Arch | புனித வளைவு</figcaption></figure>
+                </div>
+            </section>
+        </section>
+
+        <section id="view-donate" class="spa-view">
+            <header class="sub-hero hero-donate">
+                <div class="sub-hero-content dark">
+                    <p class="kicker">Offering Desk | காணிக்கை மையம்</p>
+                    <h1 class="hero-title">Modern Giving Experience | நவீன காணிக்கை அனுபவம்</h1>
+                </div>
+            </header>
+
+            <section class="section-shell reveal">
+                <div class="donate-grid">
+                    <article class="donation-card">
+                        <p class="kicker">Choose Amount | தொகையைத் தேர்வு செய்க</p>
+                        <h2 class="section-title small">Support the Church | ஆலயத்திற்கு ஆதரவு</h2>
+                        <div class="chip-group" id="chip-group">
+                            <button class="amount-chip active">₹500</button>
+                            <button class="amount-chip">₹1,000</button>
+                            <button class="amount-chip">₹2,500</button>
+                            <button class="amount-chip">₹5,000</button>
+                            <button class="amount-chip">₹10,000</button>
+                        </div>
+                        <p class="small-note">Visual-only payment prototype. No transaction processing. | இது காட்சி மாதிரி மட்டும். உண்மையான பரிவர்த்தனை இல்லை.</p>
+                    </article>
+
+                    <article class="donation-card">
+                        <p class="kicker">Donor Details | காணிக்கையாளர் விவரம்</p>
+                        <h2 class="section-title small">Secure Form Mockup | பாதுகாப்பான படிவ மாதிரி</h2>
+                        <form onsubmit="event.preventDefault();" class="float-form">
+                            <div class="input-group"><input required placeholder=" " /><label>Full Name | முழுப்பெயர்</label></div>
+                            <div class="input-group"><input type="email" required placeholder=" " /><label>Email Address | மின்னஞ்சல் முகவரி</label></div>
+                            <div class="input-group"><input placeholder=" " /><label>Phone Number | தொலைபேசி எண்</label></div>
+                            <div class="payment-methods">
+                                <span><i class="fa-brands fa-google-pay"></i> UPI</span>
+                                <span><i class="fa-regular fa-credit-card"></i> Cards | அட்டை</span>
+                                <span><i class="fa-solid fa-building-columns"></i> Net Banking | இணைய வங்கி</span>
+                            </div>
+                            <button class="fill-btn mt-3" type="submit">Proceed to Offer | தொடர்க</button>
+                        </form>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <i class="fa-solid fa-cross"></i>
+        <p class="cinzel">Holy Family Church - Diocese of Tuticorin | புனித குடும்ப ஆலயம் - தூத்துக்குடி மறைமாவட்டம்</p>
+        <p class="address">Vadakangulam, Tamil Nadu, India | வடக்காங்குளம், தமிழ்நாடு, இந்தியா</p>
+        <div class="hairline"></div>
+        <p class="small-note">MMXXVI Ecclesia Sancta. Premium Frontend Concept.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
